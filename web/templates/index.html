@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraGuard | Quote Service</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 85%;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        #quote {
+            color: #475569;
+            font-size: 20px;
+            line-height: 1.6;
+            margin: 30px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>InfraGuard</h1>
+        <p>Quotes Service</p>
+
+        <div id="quote">Loading quote...</div>
+
+        <button onclick="loadQuote()">Get New Quote</button>
+    </div>
+
+    <script>
+        async function loadQuote() {
+            const quoteElement = document.getElementById("quote");
+            quoteElement.textContent = "Loading...";
+
+            try {
+                const response = await fetch("/api/quote");
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const data = await response.json();
+                quoteElement.textContent = data.quote || data.error;
+
+            } catch (error) {
+                quoteElement.textContent = "Unable to load quote.";
+            }
+        }
+
+        loadQuote();
+    </script>
+</body>
+</html>
